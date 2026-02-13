@@ -7,13 +7,25 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header Section -->
-        <header>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-content">
             <div class="logo">
                 <span class="heart-icon">❤️</span>
                 <span class="logo-text">Heartmix</span>
             </div>
+            <div class="nav-links">
+                <a href="about.html" class="nav-link">About</a>
+                <a href="index.html" class="nav-link active">Create Mix</a>
+                <a href="#" class="nav-link" id="account-link">My Account</a>
+                <a href="#" class="nav-link" id="auth-link">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header>
             <div class="donation-section">
                 <label for="donation-amount">Donation:</label>
                 <input type="text" id="donation-amount" value="$10" />
@@ -72,6 +84,7 @@
                 <div id="results-list" class="results-list">
                     <!-- Results will be dynamically added here -->
                 </div>
+                <button id="donate-button" class="donate-button">Donate!</button>
             </div>
         </main>
     </div>

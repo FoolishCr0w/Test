@@ -9,19 +9,65 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #ffeef8 0%, #e8f4ff 100%);
     min-height: 100vh;
-    padding: 20px;
     overflow-x: hidden;
+}
+
+/* Navigation Bar */
+.navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    margin-bottom: 20px;
+}
+
+.nav-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.nav-link:hover {
+    color: #ff6b9d;
+    background: rgba(255, 107, 157, 0.1);
+}
+
+.nav-link.active {
+    color: #ff6b9d;
+    background: rgba(255, 107, 157, 0.15);
+    font-weight: 600;
 }
 
 .container {
     max-width: 800px;
     margin: 0 auto;
+    padding: 20px;
 }
 
 /* Header Section */
 header {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     margin-bottom: 40px;
     flex-wrap: wrap;
@@ -35,6 +81,7 @@ header {
     font-size: 24px;
     font-weight: 700;
     color: #ff6b9d;
+    text-decoration: none;
 }
 
 .heart-icon {
@@ -151,6 +198,17 @@ main {
 
 .heart-outline {
     transition: stroke-width 0.3s ease;
+}
+
+/* Pie Wedge Styles */
+.pie-wedge {
+    transition: opacity 0.6s ease-in-out, transform 0.3s ease-in-out;
+    transform-origin: center;
+}
+
+.pie-wedge:hover {
+    opacity: 1 !important;
+    transform: scale(1.05);
 }
 
 /* Rainbow Canvas */
@@ -339,19 +397,294 @@ main {
 
 .result-content {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .result-name {
     font-size: 18px;
     font-weight: 600;
     color: #333;
-    margin-bottom: 5px;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .result-description {
     font-size: 14px;
     color: #666;
     line-height: 1.4;
+}
+
+.result-credibility {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    margin-top: -2px;
+}
+
+.credibility-icon {
+    font-size: 14px;
+}
+
+.charity-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff6b9d;
+    text-decoration: none;
+    margin-top: 4px;
+    transition: all 0.2s ease;
+}
+
+.charity-link:hover {
+    color: #c44569;
+    gap: 8px;
+}
+
+/* Donate Button */
+.donate-button {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffc7e3, #d4b5ff, #a8d5ff);
+    color: white;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 20px rgba(183, 148, 246, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.donate-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(183, 148, 246, 0.4);
+}
+
+.donate-button:active {
+    transform: scale(1.0);
+}
+
+/* Donation Animation Elements */
+.donation-projectile {
+    position: fixed;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #ffc7e3, #d4b5ff);
+    color: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(183, 148, 246, 0.5);
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.heart-explosion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.explosion-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: explode 0.8s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+.explosion-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: expandRing 0.8s ease-out forwards;
+}
+
+@keyframes expandRing {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+.charity-row-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    z-index: 9998;
+    opacity: 0;
+    transform: translateY(100%);
+}
+
+.charity-row-card {
+    background: white;
+    border: 3px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    min-width: 150px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.charity-row-card.filled {
+    border-color: var(--fill-color);
+    background: linear-gradient(135deg, white, var(--fill-color-light));
+    box-shadow: 0 8px 25px var(--fill-color-shadow);
+}
+
+.charity-row-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.charity-row-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.color-vein {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9997;
+}
+
+.color-vein path {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    opacity: 0.8;
+}
+
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.success-message-box {
+    background: white;
+    padding: 60px 80px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.8);
+    transition: all 0.5s ease;
+}
+
+.success-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.success-overlay.active .success-message-box {
+    transform: scale(1);
+}
+
+.success-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.success-title {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+}
+
+.success-text {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.success-close-btn {
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.success-close-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
 }
 
 .result-amount {
@@ -425,6 +758,12 @@ main {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
     header {
         flex-direction: column;
         align-items: center;
@@ -453,6 +792,34 @@ main {
         font-size: 24px;
         padding: 15px 50px;
     }
+
+    .donate-button {
+        font-size: 20px;
+        padding: 16px;
+    }
+
+    .charity-row-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .charity-row-card {
+        min-width: 120px;
+    }
+
+    .success-message-box {
+        padding: 40px 30px;
+        margin: 20px;
+    }
+
+    .success-title {
+        font-size: 28px;
+    }
+
+    .success-text {
+        font-size: 16px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -469,5 +836,22 @@ main {
     .floating-bubble {
         font-size: 16px;
         padding: 10px 16px;
+    }
+
+    .donation-projectile {
+        font-size: 24px;
+        padding: 12px 20px;
+    }
+
+    .success-icon {
+        font-size: 60px;
+    }
+
+    .success-title {
+        font-size: 24px;
+    }
+
+    .success-text {
+        font-size: 14px;
     }
 }

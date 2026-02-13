@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Heartmix</title>
+    <link rel="stylesheet" href="account-styles.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <a href="about.html" class="logo">
+                    <span class="heart-icon">❤️</span>
+                    <span class="logo-text">Heartmix</span>
+                </a>
+                <div class="nav-links">
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="index.html" class="nav-link">Create Mix</a>
+                    <a href="account.html" class="nav-link active">My Account</a>
+                    <a href="#" class="nav-link" id="auth-link">Log Out</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="content-container">
+            <!-- Header Section -->
+            <header class="account-header">
+                <div class="welcome-section">
+                    <h1 class="welcome-title">Welcome back, <span id="user-name">User</span>!</h1>
+                    <p class="welcome-subtitle">Your impact is making a difference</p>
+                </div>
+
+                <div class="total-donated-card">
+                    <div class="total-label">Total Donated</div>
+                    <div class="total-amount" id="total-donated">$0</div>
+                    <div class="total-icon">❤️</div>
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="charities-supported">0</div>
+                    <div class="stat-label">Charities Supported</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="donations-count">0</div>
+                    <div class="stat-label">Total Donations</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💝</div>
+                    <div class="stat-value" id="values-count">0</div>
+                    <div class="stat-label">Values Expressed</div>
+                </div>
+            </section>
+
+            <!-- Donation History Section -->
+            <section class="history-section">
+                <h2 class="section-title">Your Donation History</h2>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">💝</div>
+                    <h3 class="empty-title">No Donations Yet</h3>
+                    <p class="empty-text">Ready to make your first donation?</p>
+                    <a href="index.html" class="empty-cta">Create Your First Mix</a>
+                </div>
+
+                <!-- Donation History List -->
+                <div id="donation-history" class="donation-history hidden">
+                    <!-- Donations will be dynamically added here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="account-script.js"></script>
+</body>
+</html>
