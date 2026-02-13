@@ -343,6 +343,14 @@ function displayResults() {
             <div class="result-content">
                 <div class="result-name">${allocation.charity.name}</div>
                 <div class="result-description">${allocation.charity.description}</div>
+                <div class="result-buttons">
+                    <button class="result-btn donate-btn" data-charity="${allocation.charity.name}" data-amount="${allocation.amount}">
+                        Donate $${allocation.amount}
+                    </button>
+                    <button class="result-btn learn-more-btn" data-charity="${allocation.charity.name}">
+                        Learn More
+                    </button>
+                </div>
             </div>
             <div class="result-amount" style="color: ${values[index % values.length].color}">
                 $${allocation.amount}
