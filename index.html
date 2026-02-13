@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartmix - Find Your Charity Mix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="logo">
+                <span class="heart-icon">❤️</span>
+                <span class="logo-text">Heartmix</span>
+            </div>
+            <div class="donation-section">
+                <label for="donation-amount">Donation:</label>
+                <input type="text" id="donation-amount" value="$10" />
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Values Input Section -->
+            <div class="values-input-section">
+                <label for="values-input" class="values-label">I value...</label>
+                <input
+                    type="text"
+                    id="values-input"
+                    class="values-input-box"
+                    placeholder="less hunger, clean oceans, education..."
+                    autocomplete="off"
+                />
+            </div>
+
+            <!-- Heart Visualization -->
+            <div class="heart-container">
+                <svg id="heart-svg" viewBox="0 0 100 100" class="heart-svg">
+                    <defs>
+                        <clipPath id="heart-clip">
+                            <path d="M50,90 C50,90 10,60 10,40 C10,25 20,15 30,15 C40,15 45,20 50,30 C55,20 60,15 70,15 C80,15 90,25 90,40 C90,60 50,90 50,90 Z"/>
+                        </clipPath>
+                    </defs>
+
+                    <!-- Heart outline -->
+                    <path
+                        class="heart-outline"
+                        d="M50,90 C50,90 10,60 10,40 C10,25 20,15 30,15 C40,15 45,20 50,30 C55,20 60,15 70,15 C80,15 90,25 90,40 C90,60 50,90 50,90 Z"
+                        fill="none"
+                        stroke="#ff4444"
+                        stroke-width="1.5"
+                    />
+
+                    <!-- Color sections container -->
+                    <g clip-path="url(#heart-clip)" id="color-sections">
+                        <!-- Color sections will be dynamically added here -->
+                    </g>
+                </svg>
+
+                <!-- Canvas for rainbow animation -->
+                <canvas id="rainbow-canvas" class="rainbow-canvas"></canvas>
+                <div id="finding-text" class="finding-text">finding your charity mix...</div>
+            </div>
+
+            <!-- Mix Button -->
+            <button id="mix-button" class="mix-button">MIX</button>
+
+            <!-- Results Display -->
+            <div id="results-container" class="results-container hidden">
+                <h2 class="results-title">Your Charity Mix</h2>
+                <div id="results-list" class="results-list">
+                    <!-- Results will be dynamically added here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bubble container for floating animations -->
+    <div id="bubble-container" class="bubble-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
