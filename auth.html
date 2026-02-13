@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Heartmix</title>
+    <link rel="stylesheet" href="auth-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="logo">
+                <span class="heart-icon">❤️</span>
+                <span class="logo-text">Heartmix</span>
+            </div>
+            <a href="home.html" class="nav-link">← Back to Home</a>
+        </nav>
+
+        <!-- Auth Container -->
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Log In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <h2>Welcome Back!</h2>
+                <p class="form-subtitle">Log in to continue your giving journey</p>
+
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" data-target="login-password">
+                            <span class="show-icon">👁️</span>
+                            <span class="hide-icon" style="display: none;">🙈</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="button" class="submit-button" id="login-submit">Log In</button>
+
+                <div class="error-message" id="login-error"></div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form">
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Start making a difference today</p>
+
+                <div class="form-group">
+                    <label for="signup-name">Name (Optional)</label>
+                    <input type="text" id="signup-name" placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="signup-password" placeholder="At least 6 characters" required>
+                        <button type="button" class="toggle-password" data-target="signup-password">
+                            <span class="show-icon">👁️</span>
+                            <span class="hide-icon" style="display: none;">🙈</span>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="password-strength"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <div class="password-input">
+                        <input type="password" id="signup-confirm" placeholder="Re-enter password" required>
+                        <button type="button" class="toggle-password" data-target="signup-confirm">
+                            <span class="show-icon">👁️</span>
+                            <span class="hide-icon" style="display: none;">🙈</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="submit-button" id="signup-submit">Create Account</button>
+
+                <div class="error-message" id="signup-error"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-script.js"></script>
+</body>
+</html>
